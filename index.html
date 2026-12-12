@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speaking Test Practice — Grade 11 Part 1</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#eef4f8; --card:#ffffff; --ink:#1e293b; --muted:#5b6b7c;
+    --primary:#1d6fb8; --primary-dark:#155a94; --accent:#0e7490;
+    --soft:#e3eff8; --soft2:#eef7f2; --line:#d7e3ec; --gold:#b45309;
+    --good:#15803d; --danger:#b91c1c; --pick:#f59e0b;
+  }
+  html,body{height:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); font-size:1.15rem; line-height:1.55; overflow:hidden}
+  header{height:60px;background:#fff;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:12px;padding:0 16px;position:fixed;top:0;left:0;right:0;z-index:10}
+  header .brand{font-weight:800;font-size:1.15rem;color:var(--primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header .spacer{flex:1}
+  main{position:fixed;top:60px;bottom:46px;left:0;right:0}
+  footer{position:fixed;bottom:0;left:0;right:0;height:46px;background:#fff;border-top:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;padding:4px 12px;
+    font-size:.82rem;color:var(--muted);text-align:center;z-index:10}
+  .screen{display:none;height:100%;overflow-y:auto;padding:20px 16px 28px}
+  .screen.active{display:block}
+  .wrap{max-width:920px;margin:0 auto}
+  h1{font-size:1.9rem;line-height:1.25;margin:6px 0 8px}
+  h2{font-size:1.45rem;margin:18px 0 8px}
+  h3{font-size:1.2rem;margin:16px 0 6px;color:var(--accent)}
+  p{margin:6px 0}
+  .sub{color:var(--muted);font-size:1.15rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px;margin:14px 0;box-shadow:0 2px 8px rgba(30,41,59,.06)}
+  .btn{display:inline-block;border:none;cursor:pointer;border-radius:12px;
+    font-size:1.15rem;font-weight:700;padding:13px 22px;margin:6px 6px 6px 0;
+    background:var(--primary);color:#fff;text-decoration:none}
+  .btn:hover{background:var(--primary-dark)}
+  .btn.ghost{background:#fff;color:var(--primary);border:2px solid var(--primary)}
+  .btn.ghost:hover{background:var(--soft)}
+  .btn.small{font-size:1rem;padding:9px 16px}
+  .btn.teal{background:var(--accent)}
+  .btn.teal:hover{background:#0b5f75}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .cover{width:100%;border-radius:16px;display:block;margin:10px 0}
+  .setcard{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);
+    border-radius:16px;padding:0 0 14px;margin:14px 0;cursor:pointer;overflow:hidden;box-shadow:0 2px 8px rgba(30,41,59,.06)}
+  .setcard:hover{border-color:var(--primary)}
+  .setcard img{width:100%;height:220px;object-fit:cover;display:block}
+  .setcard .t{font-size:1.5rem;font-weight:800;color:var(--primary);padding:14px 18px 0}
+  .setcard .d{font-size:1.15rem;color:var(--muted);padding:4px 18px 0}
+  .setcard .done{font-size:1.05rem;font-weight:700;color:var(--good);padding:4px 18px 0}
+  .banner{background:#fff8e6;border:2px solid #f2d492;border-radius:16px;padding:16px 18px;margin:14px 0;font-size:1.2rem}
+  .taskbox{background:var(--soft2);border-left:5px solid var(--accent);border-radius:10px;
+    padding:14px 16px;font-size:1.25rem;font-weight:600;margin:14px 0}
+  .sitbox{background:var(--soft);border-left:5px solid var(--primary);border-radius:10px;
+    padding:14px 16px;font-size:1.2rem;margin:14px 0}
+  .sitbox b{color:var(--primary-dark)}
+  .steps{counter-reset:step}
+  .steps li{list-style:none;margin:10px 0;padding-left:38px;position:relative;font-size:1.15rem}
+  .steps li::before{counter-increment:step;content:counter(step);
+    position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;
+    background:var(--primary);color:#fff;font-weight:800;text-align:center;line-height:28px;font-size:1rem}
+  .map{position:relative;height:480px;max-width:680px;margin:10px auto}
+  .map .centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:110px;height:110px;border-radius:50%;background:var(--primary);color:#fff;
+    font-size:3rem;font-weight:800;display:flex;align-items:center;justify-content:center;
+    border:4px dashed #fff;box-shadow:0 0 0 4px var(--primary)}
+  .opt{position:absolute;max-width:42%;background:#fff;border:2px solid var(--primary);
+    border-radius:14px;padding:12px 14px;font-size:1.12rem;font-weight:700;color:var(--ink);
+    cursor:pointer;text-align:center;box-shadow:0 2px 8px rgba(30,41,59,.08)}
+  .opt small{display:block;font-weight:600;color:var(--muted);font-size:.98rem;margin-top:2px}
+  .opt:hover{background:var(--soft)}
+  .opt.sel{background:#fef3c7;border-color:var(--pick);color:#92400e}
+  .opt.sel small{color:#92400e}
+  .opt.p0{left:50%;top:0;transform:translateX(-50%)}
+  .opt.p1{right:0;top:27%}
+  .opt.p2{right:3%;bottom:0}
+  .opt.p3{left:3%;bottom:0}
+  .opt.p4{left:0;top:27%}
+  .hint{font-size:1.1rem;color:var(--muted);text-align:center;margin:6px 0}
+  .hint b{color:var(--gold)}
+  .timers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .timerbox{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .timerbox h3{margin-top:0}
+  .timer{font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px;line-height:1.1}
+  .timer.low{color:var(--danger)}
+  .timer.ok{color:var(--good)}
+  .tstatus{min-height:1.6em;font-size:1.05rem;font-weight:600;margin:6px 0}
+  .dlg{margin:10px 0}
+  .turn{margin:8px 0;padding:11px 14px;border-radius:12px;font-size:1.15rem;max-width:92%}
+  .turn.A{background:var(--soft);margin-right:auto}
+  .turn.B{background:#fdf3e3;margin-left:auto}
+  .turn b{display:block;font-size:.95rem;color:var(--muted);margin-bottom:2px}
+  .hidden{display:none}
+  .lang h4{font-size:1.15rem;margin:12px 0 2px;color:var(--ink)}
+  .lang ul{margin:2px 0 6px 22px}
+  .lang li{margin:3px 0;font-size:1.12rem}
+  .ideabox{background:var(--soft2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+  .ideabox ul{margin:4px 0 4px 22px}
+  .ideabox li{margin:5px 0;font-size:1.12rem}
+  .toplink{font-size:1rem;color:var(--muted)}
+  .transcript{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;
+    min-height:90px;font-size:1.15rem;margin:10px 0;white-space:pre-wrap}
+  .wordcount{font-size:1.3rem;font-weight:800;color:var(--accent);text-align:center;margin:6px 0}
+  .navrow{display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:16px}
+  .scrollbtn{position:fixed;right:16px;bottom:60px;z-index:20;width:48px;height:48px;border-radius:50%;
+    border:2px solid var(--primary);background:#fff;color:var(--primary);font-size:1.4rem;font-weight:800;
+    cursor:pointer;box-shadow:0 2px 8px rgba(30,41,59,.25)}
+  .rep{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .rep .rt{font-size:1.2rem;font-weight:700}
+  .rep .rd{color:var(--muted);font-size:1.05rem}
+  .rep .tick{font-size:1.4rem;font-weight:800;color:var(--good)}
+  .rep .cross{font-size:1.4rem;font-weight:800;color:var(--muted)}
+  .big{font-size:2rem;font-weight:800;text-align:center;margin:10px 0}
+  @media (max-width:640px){
+    h1{font-size:1.55rem}
+    .timers{grid-template-columns:1fr}
+    .timer{font-size:2.2rem}
+    footer{font-size:.72rem}
+    .map{height:540px}
+    .opt{font-size:1rem;max-width:46%;padding:10px}
+    .map .centre{width:88px;height:88px;font-size:2.4rem}
+    .setcard img{height:170px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">Speaking Test — Grade 11 Part 1</span>
+  <span class="spacer"></span>
+  <button class="btn ghost small" onclick="goHome()">Home</button>
+</header>
+<main id="main"></main>
+<button class="scrollbtn" id="scrollBtn" onclick="scrollToggle()" title="Scroll">&#8595;</button>
+<footer>✍️ Created by Mrs. Thanh Giang — Giáo viên tiếng Anh, Trường THPT Chuyên Thoại Ngọc Hầu, tỉnh An Giang</footer>
+<script>
+const EXAM_INTRO = "Now, in this part of the test, you\u2019re going to talk about something together for about two minutes. I\u2019m going to describe a situation to you.";
+const SETS = [
+{
+  id:"s1", num:1, title:"Set 1 — Habits for Mental Health", short:"Habits for Mental Health", img:"img/s1.jpg",
+  unit:"Units 1–5 • Global Success 11",
+  situation:"A group of students are discussing how to help their classmates manage academic pressure and daily worries by adopting better mental health habits. They need to choose two of the easiest and most effective actions for young people to start with to reduce stress and improve well-being.",
+  options:[
+    {t:"Meditating daily", sub:"Stress Reduction"},
+    {t:"Getting 8 hours", sub:"of sleep (Mood improvement)"},
+    {t:"Eating a balanced diet", sub:"Energy boost"},
+    {t:"Taking regular exercise", sub:"Anxiety Relief"},
+    {t:"Sharing feelings with others", sub:"Emotional Support"}
+  ],
+  task:"Talk together about which two habits you think are the easiest and most effective for teenagers to start with, and say how each habit specifically helps improve their mental well-being and reduces stress.",
+  ideas:[
+    [{text:"Meditation calms the mind and lowers stress.", kw:"quiet place, breathe slowly, relax"},
+     {text:"Just 10 minutes a day can help you feel peaceful.", kw:"10 minutes, every day, peaceful"}],
+    [{text:"Good sleep improves mood and concentration at school.", kw:"sleep well, good mood, concentrate"},
+     {text:"Sleep helps the brain rest and remember lessons.", kw:"rest, memory, learn better"},
+     {text:"Going to bed early is free and easy for everyone.", kw:"go to bed early, free, easy"}],
+    [{text:"Healthy food gives the body energy for study and sport.", kw:"vegetables, fruit, energy"},
+     {text:"A balanced diet keeps the body strong and the mind clear.", kw:"strong body, clear mind"}],
+    [{text:"Exercise releases energy and reduces anxiety.", kw:"run, play football, feel relaxed"},
+     {text:"Sport with friends is fun and good for mental health.", kw:"team sport, friends, have fun"}],
+    [{text:"Talking to friends or family reduces worry.", kw:"talk, share, feel better"},
+     {text:"When we share problems, we feel supported and less alone.", kw:"support, not alone"}]
+  ],
+  modelPair:"Getting 8 hours of sleep and taking regular exercise",
+  model:[
+    {s:"A", t:"OK, let\u2019s talk about habits for mental health. We need to choose two habits that are the easiest and most effective for teenagers. What do you think about meditating daily?"},
+    {s:"B", t:"Meditating is good for stress, but I think it is quite difficult for teenagers to start. They need a quiet place and a lot of patience. What about getting 8 hours of sleep?"},
+    {s:"A", t:"I agree. Sleep is really important. When we sleep well, we feel happier and we can concentrate at school. And it is easy \u2014 we just need to go to bed earlier."},
+    {s:"B", t:"That\u2019s true. And taking regular exercise is also easy. We can run or play football with friends, and exercise helps us feel less anxious."},
+    {s:"A", t:"Yes, exercise is great because it gives us more energy and helps us sleep better too. Do you think eating a balanced diet is as easy?"},
+    {s:"B", t:"Hmm, eating well is important, but it is not always easy for teenagers because they love fast food. And sharing feelings with others is helpful, but some students are shy."},
+    {s:"A", t:"I see what you mean. So, shall we choose getting 8 hours of sleep and taking regular exercise?"},
+    {s:"B", t:"Yes, let\u2019s do that. Both are easy to start, they cost nothing, and they really help teenagers feel happier and less stressed."},
+    {s:"A", t:"In conclusion, we\u2019ve decided on sleep and exercise because they are the easiest and most effective habits for our mental health. Thank you!"}
+  ]
+},
+{
+  id:"s2", num:2, title:"Set 2 — The Generation Gap", short:"The Generation Gap", img:"img/s2.jpg",
+  unit:"Units 1–5 • Global Success 11",
+  situation:"A youth group is discussing the main difficulties young people face in communicating with older generations. They need to select two common areas of conflict that are the most challenging to resolve, and propose a solution for each.",
+  options:[
+    {t:"Time spent on digital devices", sub:""},
+    {t:"Career choices", sub:""},
+    {t:"Sharing household chores", sub:""},
+    {t:"Clothes and hairstyle", sub:""},
+    {t:"Taking regular exercise", sub:""}
+  ],
+  task:"Talk together about which two areas are the most likely to cause serious conflict between teenagers and their parents, and propose a simple, effective solution for the family to solve the conflict in each area.",
+  ideas:[
+    [{text:"Teenagers spend hours on phones, so parents worry about study and health.", kw:"phones, screen time, worry"},
+     {text:"Solution: agree on phone-free time at meals and before bed.", kw:"phone-free time, family rules"}],
+    [{text:"Parents often want safe jobs; teenagers want to follow their dreams.", kw:"safe job, dream, different ideas"},
+     {text:"Solution: talk calmly, share plans and listen to each other.", kw:"talk, listen, understand"}],
+    [{text:"Parents feel teenagers are lazy; teenagers feel the rules are unfair.", kw:"chores, lazy, unfair"},
+     {text:"Solution: make a fair chore timetable together.", kw:"timetable, fair, share"}],
+    [{text:"Parents think some clothes or hairstyles are strange or unsuitable.", kw:"fashion, hairstyle, different"},
+     {text:"Solution: respect each other\u2019s style and find a middle way.", kw:"respect, compromise"}],
+    [{text:"Parents often push teenagers to exercise every morning, but teenagers feel it takes time away from study.", kw:"push, every morning, study time"},
+     {text:"Parents and teenagers may disagree about which sport is useful or safe.", kw:"different sports, disagree, useful"},
+     {text:"Solution: agree on a family exercise timetable, or let teenagers choose the sport they enjoy.", kw:"timetable, choose, enjoy"}]
+  ],
+  modelPair:"Time spent on digital devices and career choices",
+  model:[
+    {s:"A", t:"Let\u2019s talk about the generation gap. We need to choose two areas of conflict that are the most difficult to solve, and give a solution for each. What do you think is the biggest problem?"},
+    {s:"B", t:"In my opinion, time spent on digital devices is a big problem. Many teenagers spend hours on their phones, and parents worry about their study and their health."},
+    {s:"A", t:"I agree with you. My parents always tell me to put my phone away. What solution can we suggest?"},
+    {s:"B", t:"I think the family can agree on phone-free time, for example at meals and one hour before bed. That is simple and fair for everyone. What about career choices?"},
+    {s:"A", t:"That is also very difficult. Parents often want their children to choose a safe job, like a doctor or a teacher, but teenagers want to follow their dreams."},
+    {s:"B", t:"That\u2019s true. Do you think sharing household chores is more serious than career choices?"},
+    {s:"A", t:"I see what you mean, but I think chores are easier to solve \u2014 we can just make a timetable. Career choices are about the future, so the conflict is much bigger."},
+    {s:"B", t:"You\u2019re right. For career choices, the solution is to talk calmly: teenagers share their plans, and parents listen and give advice."},
+    {s:"A", t:"So, shall we choose time spent on digital devices and career choices?"},
+    {s:"B", t:"Yes, let\u2019s agree on those two. They cause the most serious conflicts, and our solutions \u2014 phone-free time and calm talks \u2014 are simple and effective."},
+    {s:"A", t:"In conclusion, we\u2019ve decided on digital devices and career choices because they are the hardest conflicts to solve in a family. Thank you!"}
+  ]
+},
+{
+  id:"s3", num:3, title:"Set 3 — Features of Future Cities", short:"Features of Future Cities", img:"img/s3.jpg",
+  unit:"Units 1–5 • Global Success 11",
+  situation:"A town council is reviewing proposals to upgrade its urban area into a smart and sustainable city. They need to select two key areas for initial investment that will have the biggest long-term impact on both environmental quality and citizens\u2019 lives.",
+  options:[
+    {t:"Developing high-rise buildings", sub:""},
+    {t:"Using renewable energy", sub:"Powering homes and offices"},
+    {t:"Building green roofs and gardens", sub:"Boosting biodiversity"},
+    {t:"Installing AI technologies", sub:"Managing public services efficiently"},
+    {t:"Expanding car-free zones", sub:"Promoting healthy transport"}
+  ],
+  task:"Talk together about which two features you think are the most critical for creating a successful smart and sustainable city, and explain how each chosen feature directly benefits both the environment and the city dwellers.",
+  ideas:[
+    [{text:"Tall buildings save land for parks and schools.", kw:"save land, more space"},
+     {text:"High-rise buildings can use modern, clean designs.", kw:"modern, clean, smart"}],
+    [{text:"Solar and wind power cut pollution and protect the air.", kw:"solar, wind, clean air"},
+     {text:"Renewable energy saves money in the long term.", kw:"save money, long term"}],
+    [{text:"Green roofs cool buildings and help wildlife.", kw:"cool, wildlife, biodiversity"},
+     {text:"Gardens make the city beautiful and relaxing.", kw:"beautiful, relaxing, green"}],
+    [{text:"AI helps buses, lights and water work better.", kw:"smart, efficient, public services"},
+     {text:"AI can save time and reduce waste in the city.", kw:"save time, less waste"}],
+    [{text:"Fewer cars means cleaner air and safer streets.", kw:"clean air, safe streets"},
+     {text:"Car-free zones encourage walking and cycling.", kw:"walk, cycle, healthy"}]
+  ],
+  modelPair:"Using renewable energy and expanding car-free zones",
+  model:[
+    {s:"A", t:"Let\u2019s discuss future cities. We need to choose two features that are the most critical for a smart and sustainable city. Which one do you think is the most important?"},
+    {s:"B", t:"In my opinion, using renewable energy is the most important. Solar and wind power give us clean energy, and they help to reduce air pollution in the city."},
+    {s:"A", t:"I agree. Renewable energy also saves money in the long term because sunlight and wind are free. What do you think about expanding car-free zones?"},
+    {s:"B", t:"I think car-free zones are excellent. When there are fewer cars, the air is cleaner and the streets are safer for children and old people."},
+    {s:"A", t:"That\u2019s a good point. And car-free zones encourage people to walk and cycle, so they become healthier too. Do you think installing AI technologies is as important?"},
+    {s:"B", t:"Hmm, AI is useful \u2014 it can manage buses and lights \u2014 but it is expensive, and it does not directly clean the air. I think green roofs are nice, but they help only a small area."},
+    {s:"A", t:"I see what you mean. High-rise buildings also save land, but they do not solve pollution. So, shall we choose renewable energy and car-free zones?"},
+    {s:"B", t:"Yes, let\u2019s do that. Both help the environment and make people\u2019s lives better at the same time."},
+    {s:"A", t:"In conclusion, we\u2019ve decided on renewable energy and car-free zones because they have the biggest long-term impact on the environment and on citizens\u2019 lives. Thank you!"}
+  ]
+},
+{
+  id:"s4", num:4, title:"Set 4 — ASEAN Day", short:"ASEAN Day", img:"img/s4.jpg",
+  unit:"Unit 4: ASEAN and Viet Nam • Global Success 11",
+  situation:"A school club is planning an event, called \u201cASEAN Day,\u201d to promote cultural awareness and strengthen ties between young people in Vietnam and other member countries. The organizers need to choose the two most effective activities to promote cultural exchange and foster regional community among students.",
+  options:[
+    {t:"Trying on traditional costumes", sub:""},
+    {t:"Tasting ASEAN traditional food", sub:""},
+    {t:"Watching cultural performances", sub:""},
+    {t:"ASEAN knowledge quiz/games", sub:""},
+    {t:"Discussing current regional issues", sub:""}
+  ],
+  task:"Talk together about which two activities would be the most successful in promoting cultural exchange and regional unity among high school students, and explain the specific benefit of each chosen activity.",
+  ideas:[
+    [{text:"Costumes help students see ASEAN cultures with their own eyes.", kw:"costumes, culture, see"},
+     {text:"Trying costumes is fun and great for photos.", kw:"fun, photos, remember"}],
+    [{text:"Food is the easiest way to learn about another culture.", kw:"food, taste, culture"},
+     {text:"Tasting food brings students together around the table.", kw:"together, share, enjoy"}],
+    [{text:"Dances and music show the beauty of ASEAN cultures.", kw:"dance, music, beautiful"},
+     {text:"Performances are exciting and easy for everyone to enjoy.", kw:"exciting, enjoy, show"}],
+    [{text:"Quizzes help students learn facts about ASEAN countries.", kw:"quiz, facts, learn"},
+     {text:"Games make learning fun and friendly.", kw:"games, fun, teamwork"}],
+    [{text:"Discussion helps students understand real problems in the region.", kw:"discuss, problems, understand"},
+     {text:"Students can share ideas and learn to think critically.", kw:"share ideas, think, debate"}]
+  ],
+  modelPair:"Tasting ASEAN traditional food and watching cultural performances",
+  model:[
+    {s:"A", t:"Let\u2019s plan ASEAN Day. We need to choose the two most effective activities for cultural exchange. What is your first idea?"},
+    {s:"B", t:"I think tasting ASEAN traditional food is the best. Food is the easiest way to learn about another culture, and everyone loves trying new dishes."},
+    {s:"A", t:"I agree with you. When students taste food together, they talk, laugh and learn about each other\u2019s countries. What about watching cultural performances?"},
+    {s:"B", t:"That is also wonderful. Dances and music show the beauty of ASEAN cultures, and performances are exciting for a large audience."},
+    {s:"A", t:"Yes, and students can enjoy a show together even if they do not speak the same language. Do you think a knowledge quiz is as effective?"},
+    {s:"B", t:"Hmm, a quiz is fun and helps students learn facts, but it is more about studying than about feeling the culture. Trying on costumes is nice too, but only a few students can try them at a time."},
+    {s:"A", t:"I see what you mean. Discussing regional issues is important, but it may be too serious for a festival day."},
+    {s:"B", t:"Exactly. So, shall we choose tasting traditional food and watching cultural performances?"},
+    {s:"A", t:"Yes, let\u2019s agree on those two. They are the most enjoyable, and they bring students together and help them understand ASEAN cultures."},
+    {s:"B", t:"In conclusion, we\u2019ve decided on food tasting and cultural performances because they are the most successful activities for promoting cultural exchange and regional unity. Thank you!"}
+  ]
+},
+{
+  id:"s5", num:5, title:"Set 5 — Causes of Global Warming", short:"Causes of Global Warming", img:"img/s5.jpg",
+  unit:"Units 1–5 • Global Success 11",
+  situation:"A school environmental club is organizing a campaign to raise awareness about global warming and needs to identify the most harmful human activities contributing to the problem. They want to select two activities that are easiest for the average person to understand and take action against.",
+  options:[
+    {t:"Burning fossil fuels", sub:"Releasing carbon dioxide"},
+    {t:"Landfill waste", sub:"Producing methane"},
+    {t:"Deforestation", sub:"Loss of biodiversity"},
+    {t:"Raising farm animals", sub:"Releasing methane"},
+    {t:"Over-reliance on private vehicles", sub:"Increasing emissions"}
+  ],
+  task:"Talk together about which two human activities you think are the easiest for local communities or students to successfully reduce their impact on, and explain the specific benefit of reducing that activity (e.g., lower emissions, cleaner air).",
+  ideas:[
+    [{text:"Burning coal and oil releases a lot of carbon dioxide.", kw:"coal, oil, carbon dioxide"},
+     {text:"Using less fossil fuel means cleaner air for everyone.", kw:"less fuel, clean air"}],
+    [{text:"Rubbish in landfills produces methane, a strong greenhouse gas.", kw:"rubbish, methane, landfill"},
+     {text:"Recycling and composting can cut landfill waste easily.", kw:"recycle, compost, less waste"}],
+    [{text:"Cutting trees destroys forests and the animals that live there.", kw:"cut trees, forests, animals"},
+     {text:"Planting trees is easy and helps clean the air.", kw:"plant trees, clean air, easy"}],
+    [{text:"Farm animals release methane into the air.", kw:"cows, pigs, methane"},
+     {text:"Eating less meat, even one day a week, can help.", kw:"less meat, help, easy"}],
+    [{text:"Too many cars cause traffic and air pollution.", kw:"cars, traffic, pollution"},
+     {text:"Cycling, walking or taking the bus is easy for students.", kw:"cycle, walk, bus"}]
+  ],
+  modelPair:"Deforestation and over-reliance on private vehicles",
+  model:[
+    {s:"A", t:"Let\u2019s talk about global warming. We need to choose two human activities that are the easiest for people to reduce. Which one should we start with?"},
+    {s:"B", t:"In my opinion, deforestation is a good choice. Cutting down trees destroys forests and the homes of many animals, and everyone can understand that."},
+    {s:"A", t:"I agree. And the action is very easy: we can plant trees and protect forests. Planting trees also cleans the air. What about over-reliance on private vehicles?"},
+    {s:"B", t:"That is also easy to tackle. There are too many cars on the roads, and they cause traffic and air pollution. Students can cycle, walk, or take the bus instead."},
+    {s:"A", t:"That\u2019s true. Cycling to school is simple, healthy, and it reduces emissions every day. Do you think burning fossil fuels is easier?"},
+    {s:"B", t:"Hmm, burning fossil fuels is very harmful, but it is hard for one person to change because factories and power stations use so much coal and oil."},
+    {s:"A", t:"I see what you mean. Landfill waste is also difficult because we need better recycling systems. Raising farm animals is similar \u2014 one person cannot change the whole food industry."},
+    {s:"B", t:"Exactly. So, shall we choose deforestation and over-reliance on private vehicles?"},
+    {s:"A", t:"Yes, let\u2019s agree on those two. They are the easiest for local communities and students to act on, and reducing them brings cleaner air and a healthier planet."},
+    {s:"B", t:"In conclusion, we\u2019ve decided on deforestation and private vehicles because ordinary people can really do something about them. Thank you!"}
+  ]
+}
+];
+const USEFUL = [
+  {group:"Giving opinions", lines:["In my opinion\u2026", "I think\u2026 because\u2026", "From my point of view\u2026", "I believe\u2026 is the best because\u2026"]},
+  {group:"Agreeing", lines:["I agree with you.", "That\u2019s a good point.", "You\u2019re right.", "Exactly!"]},
+  {group:"Disagreeing politely", lines:["I see what you mean, but\u2026", "I\u2019m not sure about that because\u2026", "That\u2019s true, but\u2026"]},
+  {group:"Asking your partner", lines:["What do you think about\u2026?", "Do you agree?", "Which one do you prefer?", "What about\u2026?"]},
+  {group:"Deciding together", lines:["So, shall we choose\u2026 and\u2026?", "Let\u2019s agree on\u2026", "In conclusion, we\u2019ve decided on\u2026 because\u2026"]}
+];
+const FOOTER = "\u270d\ufe0f Created by Mrs. Thanh Giang \u2014 Gi\u00e1o vi\u00ean ti\u1ebfng Anh, Tr\u01b0\u1eddng THPT Chuy\u00ean Tho\u1ea1i Ng\u1ecdc H\u1ea7u, t\u1ec9nh An Giang";
+
+/* ---------- helpers & state (in-memory only, no storage) ---------- */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+const main = document.getElementById("main");
+let curSet = -1;
+let selected = [];
+let completed = {};   /* setIdx -> {words:number} */
+let srFinal = "";
+let srWords = 0;
+
+function stopAll(){ stopSpeech(); stopPrep(); stopDisc(); stopMic(); }
+function showScreen(html){
+  stopAll();
+  main.innerHTML = '<section class="screen active"><div class="wrap">' + html + "</div></section>";
+  const sc = main.querySelector(".screen");
+  if(sc) sc.scrollTop = 0;
+  window.scrollTo(0,0);
+  updateScrollBtn();
+}
+function goHome(){ renderHome(); }
+function scrollToggle(){
+  const sc = main.querySelector(".screen");
+  if(!sc) return;
+  if(sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 10){ sc.scrollTo({top:0, behavior:"smooth"}); }
+  else { sc.scrollTo({top:sc.scrollHeight, behavior:"smooth"}); }
+}
+function updateScrollBtn(){
+  const sc = main.querySelector(".screen");
+  const btn = document.getElementById("scrollBtn");
+  if(!sc || !btn) return;
+  btn.textContent = (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 10) ? "\u2191" : "\u2193";
+}
+document.addEventListener("scroll", function(){ updateScrollBtn(); }, true);
+function totalWords(){
+  let t = 0;
+  Object.keys(completed).forEach(function(k){ t += completed[k].words || 0; });
+  return t;
+}
+function doneCount(){ return Object.keys(completed).length; }
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  curSet = -1;
+  let cards = "";
+  SETS.forEach(function(u, i){
+    const done = completed[i] ? "<div class='done'>\u2713 Practised \u2014 " + (completed[i].words || 0) + " words spoken</div>" : "";
+    cards += "<button class='setcard' onclick='openSet(" + i + ")'>" +
+      "<img src='" + esc(u.img) + "' alt='" + esc(u.short) + "'>" +
+      "<span class='t'>" + esc(u.title) + "</span>" +
+      "<span class='d'>Pair discussion \u2022 about 2 minutes \u2022 " + esc(u.unit) + "</span>" + done + "</button>";
+  });
+  const html =
+    "<h1>Speaking Test Practice — Grade 11 Part 1</h1>" +
+    "<p class='sub'>Pair discussion &bull; 5 sets &bull; Final Exam, Semester 1 &bull; Global Success 11</p>" +
+    "<div class='banner'><b>Luy\u1ec7n n\u00f3i cho b\u00e0i ki\u1ec3m tra Speaking cu\u1ed1i k\u00ec 1 \u2014 l\u1edbp 11.</b> Hai b\u1ea1n th\u1ea3o lu\u1eadn c\u00f9ng nhau kho\u1ea3ng 2 ph\u00fat, ch\u1ecdn 2 trong 5 ph\u01b0\u01a1ng \u00e1n. B\u1ea5m <b>B\u1ed1c th\u0103m</b> \u0111\u1ec3 luy\u1ec7n nh\u01b0 thi th\u1eadt!</div>" +
+    "<button class='btn teal' style='font-size:1.35rem;padding:16px 28px' onclick='drawSet()'>B\u1ed1c th\u0103m \u2014 Draw a set</button> " +
+    "<button class='btn' onclick='renderReport()'>Report Card</button>" +
+    "<div class='card'><h2 style='margin-top:0'>Report Card \u2014 so far</h2>" +
+    "<div class='big'>" + doneCount() + " / 5 sets practised</div>" +
+    "<p style='text-align:center'>Total words spoken: <b>" + totalWords() + "</b></p>" +
+    "<p class='sub' style='text-align:center'>A set is ticked when you finish one timed practice round.</p></div>" +
+    "<div class='card'><h2 style='margin-top:0'>How the test works</h2><ol class='steps'>" +
+    "<li>Work in a <b>pair</b>. You talk together for <b>about 2 minutes</b>.</li>" +
+    "<li>The teacher describes a situation. You see a mind-map with <b>5 options</b>.</li>" +
+    "<li>Talk together and <b>choose TWO</b> options. Say how each one helps, or give a solution for each.</li>" +
+    "<li>Use the <b>Structure</b>, <b>Useful Language</b> and <b>Ideas</b> below, then check the <b>Model Discussion</b> only after you have spoken.</li>" +
+    "</ol></div>" +
+    "<h2>Choose a set to practise</h2>" + cards +
+    "<div class='card'><h2 style='margin-top:0'>How to practise</h2><ol class='steps'>" +
+    "<li>Tap <b>B\u1ed1c th\u0103m</b> (or choose a set below).</li>" +
+    "<li>Tap the options in the mind-map to see <b>Ideas</b>. Choose <b>exactly 2</b> to unlock practice.</li>" +
+    "<li>Start the <b>1:00 prep timer</b>, then the <b>2:00 discussion timer</b>. Speak with your partner.</li>" +
+    "<li>Tap the <b>microphone</b> to see your own words on screen and count your words.</li>" +
+    "<li>Finish with the <b>Report Card</b> to see how many sets you have practised.</li>" +
+    "</ol></div>";
+  showScreen(html);
+}
+
+/* ---------- DRAW ---------- */
+function drawSet(){
+  const i = Math.floor(Math.random() * SETS.length);
+  openSet(i);
+}
+
+/* ---------- SET SCREEN ---------- */
+function openSet(i){
+  curSet = i;
+  selected = [];
+  srFinal = ""; srWords = 0;
+  const u = SETS[i];
+  let opts = "";
+  u.options.forEach(function(o, idx){
+    opts += "<button class='opt p" + idx + "' id='opt-" + idx + "' onclick='toggleOpt(" + idx + ")'>" + esc(o.t) +
+      (o.sub ? "<small>" + esc(o.sub) + "</small>" : "") + "</button>";
+  });
+  let langHtml = "<div class='lang'>";
+  USEFUL.forEach(function(g){
+    langHtml += "<h4>" + esc(g.group) + "</h4><ul>";
+    g.lines.forEach(function(l){ langHtml += "<li>" + esc(l) + "</li>"; });
+    langHtml += "</ul>";
+  });
+  langHtml += "</div>";
+  let dlg = "";
+  u.model.forEach(function(turn){
+    dlg += "<div class='turn " + esc(turn.s) + "'><b>Student " + esc(turn.s) + "</b>" + esc(turn.t) + "</div>";
+  });
+  const html =
+    "<button class='btn ghost small' onclick='goHome()'>&larr; Back to Home</button>" +
+    "<h1>" + esc(u.title) + "</h1>" +
+    "<p class='sub'>Pair discussion \u2022 about 2 minutes \u2022 " + esc(u.unit) + "</p>" +
+    "<img class='cover' src='" + esc(u.img) + "' alt='" + esc(u.short) + "'>" +
+    "<button class='btn teal' onclick='drawSet()'>B\u1ed1c th\u0103m l\u1ea1i \u2014 Draw again</button>" +
+    "<div class='card'><h2 style='margin-top:0'>Exam format</h2>" +
+    "<p><i>\u201c" + esc(EXAM_INTRO) + "\u201d</i></p></div>" +
+    "<div class='card'><h2 style='margin-top:0'>Mind-map \u2014 choose TWO options</h2>" +
+    "<div class='map'><div class='centre'>?</div>" + opts + "</div>" +
+    "<p class='hint' id='pickHint'>Tap an option to see its ideas. Choose <b>exactly 2 options</b> to unlock practice. <span id='pickCount'>Chosen: 0 / 2</span></p>" +
+    "<div class='ideabox' id='ideasBox'><b>Ideas</b><p>Tap an option in the mind-map to see ideas for it.</p></div></div>" +
+    "<div class='card'><h2 style='margin-top:0'>Situation</h2>" +
+    "<div class='sitbox'><b>Situation:</b> " + esc(u.situation) + "</div>" +
+    "<div class='taskbox'>" + esc(u.task) + "</div></div>" +
+    "<div class='card'><h2 style='margin-top:0'>Structure \u2014 how to do a 2-minute pair discussion</h2><ol class='steps'>" +
+    "<li><b>Step 1 \u2014 Start</b> (about 15 seconds): \u201cLet\u2019s talk about\u2026 We need to choose two\u2026\u201d</li>" +
+    "<li><b>Step 2 \u2014 Give your opinions</b> (about 45 seconds): each student suggests one option and says why. \u201cIn my opinion\u2026 because\u2026\u201d</li>" +
+    "<li><b>Step 3 \u2014 Discuss and decide</b> (about 45 seconds): agree / disagree politely, ask each other, compare the options, and choose two. \u201cWhat do you think about\u2026? / So, shall we choose\u2026?\u201d</li>" +
+    "<li><b>Step 4 \u2014 Conclude</b> (about 15 seconds): \u201cSo, we\u2019ve decided on\u2026 because\u2026 Thank you.\u201d</li>" +
+    "</ol></div>" +
+    "<div class='card'><h2 style='margin-top:0'>Useful Language</h2>" + langHtml + "</div>" +
+    "<div class='card'><h2 style='margin-top:0'>Model Discussion \u2014 Students A and B</h2>" +
+    "<p class='sub'>The model chooses: <b>" + esc(u.modelPair) + "</b>. Read it only after you have spoken.</p>" +
+    "<button class='btn' id='modelBtn' onclick='toggleModel()'>Show Model</button> " +
+    "<button class='btn teal' id='listenBtn' onclick='listenModel()'>Listen</button> " +
+    "<button class='btn ghost' onclick='stopSpeech()'>Stop</button>" +
+    "<div id='modelBox' class='dlg hidden'>" + dlg + "</div></div>" +
+    "<div class='card'><h2 style='margin-top:0'>Practise \u2014 speak with your partner</h2>" +
+    "<p class='hint' id='lockHint'>Choose exactly 2 options in the mind-map above to unlock practice.</p>" +
+    "<div class='timers'>" +
+      "<div class='timerbox'><h3>Preparation \u2014 1:00</h3>" +
+        "<div class='timer' id='prepDisp'>1:00</div>" +
+        "<div class='tstatus' id='prepStatus'>Plan your two choices and your reasons.</div>" +
+        "<div><button class='btn teal small' id='prepStart' onclick='prepToggle()' disabled>Start</button> " +
+        "<button class='btn ghost small' onclick='prepReset()'>Reset</button></div></div>" +
+      "<div class='timerbox'><h3>Discussion \u2014 2:00</h3>" +
+        "<div class='timer' id='discDisp'>2:00</div>" +
+        "<div class='tstatus' id='discStatus'>Talk together for about 2 minutes.</div>" +
+        "<div><button class='btn teal small' id='discStart' onclick='discToggle()' disabled>Start</button> " +
+        "<button class='btn ghost small' onclick='discReset()'>Reset</button></div></div>" +
+    "</div>" +
+    "<h3>Microphone \u2014 see your words (Chrome, English)</h3>" +
+    "<button class='btn teal' id='micBtn' onclick='micToggle()' disabled>Start microphone</button> " +
+    "<button class='btn ghost' onclick='stopMic()'>Stop</button>" +
+    "<div class='transcript' id='transcriptBox'>Your words will appear here. Tap \u201cStart microphone\u201d and speak in English.</div>" +
+    "<div class='wordcount' id='wordCount'>Words spoken: 0</div>" +
+    "<button class='btn teal' id='finishBtn' style='font-size:1.3rem' onclick='finishPractice()' disabled>Finish practice \u2014 save to Report Card</button>" +
+    "<p class='sub' id='doneNote'></p></div>" +
+    "<button class='btn teal' style='font-size:1.3rem' onclick='renderReport()'>Report Card</button>" +
+    "<div class='navrow'><button class='btn ghost' onclick='goHome()'>&larr; Home</button>" +
+    "<button class='btn' onclick='drawSet()'>Draw another set &rarr;</button></div>";
+  showScreen(html);
+  resetPrep(); resetDisc();
+  updatePracticeLock();
+}
+
+/* ---------- MIND-MAP ---------- */
+function toggleOpt(idx){
+  const pos = selected.indexOf(idx);
+  if(pos >= 0){
+    selected.splice(pos, 1);
+  } else {
+    if(selected.length >= 2) return;
+    selected.push(idx);
+  }
+  const u = SETS[curSet];
+  u.options.forEach(function(o, k){
+    const b = document.getElementById("opt-" + k);
+    if(b) b.classList.toggle("sel", selected.indexOf(k) >= 0);
+  });
+  const cnt = document.getElementById("pickCount");
+  if(cnt) cnt.textContent = "Chosen: " + selected.length + " / 2";
+  showIdeas(idx);
+  updatePracticeLock();
+}
+function showIdeas(idx){
+  const box = document.getElementById("ideasBox");
+  if(!box || curSet < 0) return;
+  const u = SETS[curSet];
+  const o = u.options[idx];
+  let html = "<b>Ideas \u2014 " + esc(o.t) + "</b><ul>";
+  u.ideas[idx].forEach(function(it){
+    html += "<li>" + esc(it.text) + " <span class='toplink'>(" + esc(it.kw) + ")</span></li>";
+  });
+  html += "</ul>";
+  box.innerHTML = html;
+}
+function updatePracticeLock(){
+  const unlocked = selected.length === 2;
+  ["prepStart","discStart","micBtn","finishBtn"].forEach(function(id){
+    const b = document.getElementById(id);
+    if(b) b.disabled = !unlocked;
+  });
+  const h = document.getElementById("lockHint");
+  if(h){
+    h.textContent = unlocked
+      ? "You chose: " + selected.map(function(k){ return SETS[curSet].options[k].t; }).join(" + ") + ". You can start practising now!"
+      : "Choose exactly 2 options in the mind-map above to unlock practice.";
+  }
+}
+function toggleModel(){
+  const box = document.getElementById("modelBox");
+  const btn = document.getElementById("modelBtn");
+  if(!box || !btn) return;
+  const hidden = box.classList.toggle("hidden");
+  btn.textContent = hidden ? "Show Model" : "Hide Model";
+}
+
+/* ---------- MODEL LISTEN (speechSynthesis, en-GB, 2 voices) ---------- */
+let speakIdx = -1, speaking = false;
+function enGBVoices(){
+  try{
+    const vs = window.speechSynthesis.getVoices() || [];
+    return vs.filter(function(v){ return v.lang && v.lang.toLowerCase().indexOf("en-gb") === 0; });
+  }catch(e){ return []; }
+}
+function pickVoice(kind){
+  const vs = enGBVoices();
+  if(!vs.length) return null;
+  let v = null;
+  if(kind === "A"){
+    v = vs.find(function(x){ return /female/i.test(x.name); });
+    if(v) return v;
+    return vs[0];
+  }
+  v = vs.find(function(x){ return /male/i.test(x.name); });
+  if(v) return v;
+  return vs[1] || vs[0];
+}
+function speakTurn(){
+  if(curSet < 0){ speaking = false; return; }
+  const model = SETS[curSet].model;
+  if(speakIdx >= model.length){ speaking = false; speakIdx = -1; return; }
+  if(!("speechSynthesis" in window)){ speaking = false; speakIdx = -1; return; }
+  const turn = model[speakIdx];
+  const ut = new SpeechSynthesisUtterance("Student " + turn.s + ". " + turn.t);
+  ut.lang = "en-GB";
+  ut.rate = 0.95;
+  ut.pitch = turn.s === "A" ? 1.1 : 0.85;
+  const v = pickVoice(turn.s);
+  if(v) ut.voice = v;
+  ut.onend = function(){ speakIdx++; speakTurn(); };
+  ut.onerror = function(){ speaking = false; speakIdx = -1; };
+  window.speechSynthesis.speak(ut);
+}
+function listenModel(){
+  if(curSet < 0) return;
+  if(!("speechSynthesis" in window)){
+    alert("Speech synthesis is not available in this browser. Please open the page in Chrome.");
+    return;
+  }
+  stopSpeech();
+  speaking = true;
+  speakIdx = 0;
+  speakTurn();
+}
+function stopSpeech(){
+  try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){}
+  speaking = false;
+  speakIdx = -1;
+}
+if("speechSynthesis" in window){
+  try{ window.speechSynthesis.getVoices(); }catch(e){}
+}
+
+/* ---------- TIMERS (countdown + beep) ---------- */
+let prepInt = null, prepSec = 60, prepRunning = false;
+let discInt = null, discSec = 120, discRunning = false;
+function fmt(s){
+  const m = Math.floor(s/60), r = s%60;
+  return m + ":" + (r<10 ? "0" : "") + r;
+}
+function beep(times){
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    const ctx = new AC();
+    for(let k = 0; k < (times || 2); k++){
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.value = 880;
+      const t0 = ctx.currentTime + k*0.35;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.25, t0+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0+0.3);
+      o.start(t0); o.stop(t0+0.32);
+    }
+  }catch(e){}
+}
+function updatePrep(){
+  const d = document.getElementById("prepDisp");
+  if(d){ d.textContent = fmt(prepSec); d.classList.toggle("low", prepSec <= 10 && prepSec > 0); }
+}
+function prepTick(){
+  if(prepSec > 0) prepSec--;
+  updatePrep();
+  if(prepSec <= 0){
+    stopPrep();
+    const st = document.getElementById("prepStatus");
+    if(st) st.textContent = "Time\u2019s up \u2014 start speaking!";
+    beep(3);
+  }
+}
+function prepToggle(){
+  if(prepRunning){ stopPrep(); return; }
+  if(prepSec <= 0) prepSec = 60;
+  prepRunning = true;
+  const btn = document.getElementById("prepStart");
+  if(btn) btn.textContent = "Pause";
+  prepInt = setInterval(prepTick, 1000);
+}
+function stopPrep(){
+  prepRunning = false;
+  if(prepInt){ clearInterval(prepInt); prepInt = null; }
+  const btn = document.getElementById("prepStart");
+  if(btn) btn.textContent = "Start";
+}
+function prepReset(){
+  stopPrep();
+  prepSec = 60;
+  updatePrep();
+  const st = document.getElementById("prepStatus");
+  if(st) st.textContent = "Plan your two choices and your reasons.";
+}
+function resetPrep(){ prepReset(); }
+
+function updateDisc(){
+  const d = document.getElementById("discDisp");
+  if(d){ d.textContent = fmt(discSec); d.classList.toggle("low", discSec <= 15 && discSec > 0); }
+}
+function discTick(){
+  if(discSec > 0) discSec--;
+  updateDisc();
+  if(discSec === 30){
+    const st = document.getElementById("discStatus");
+    if(st) st.textContent = "30 seconds left \u2014 start your conclusion!";
+  }
+  if(discSec <= 0){
+    stopDisc();
+    const st = document.getElementById("discStatus");
+    if(st) st.textContent = "Time\u2019s up! (2:00)";
+    beep(3);
+    finishPractice(true);
+  }
+}
+function discToggle(){
+  if(discRunning){ stopDisc(); return; }
+  if(discSec <= 0) discSec = 120;
+  discRunning = true;
+  const btn = document.getElementById("discStart");
+  if(btn) btn.textContent = "Pause";
+  discInt = setInterval(discTick, 1000);
+}
+function stopDisc(){
+  discRunning = false;
+  if(discInt){ clearInterval(discInt); discInt = null; }
+  const btn = document.getElementById("discStart");
+  if(btn) btn.textContent = "Start";
+}
+function discReset(){
+  stopDisc();
+  discSec = 120;
+  updateDisc();
+  const st = document.getElementById("discStatus");
+  if(st) st.textContent = "Talk together for about 2 minutes.";
+}
+function resetDisc(){ discReset(); }
+
+/* ---------- SPEECH RECOGNITION (en-GB, transcript + word count) ---------- */
+let rec = null, micOn = false;
+function srSupported(){
+  return ("SpeechRecognition" in window) || ("webkitSpeechRecognition" in window);
+}
+function countWords(t){
+  const w = String(t || "").trim().split(/\s+/).filter(function(x){ return x.length > 0; });
+  return w.length;
+}
+function updateTranscript(interim){
+  const box = document.getElementById("transcriptBox");
+  if(box){
+    box.textContent = (srFinal + (interim ? "\n" + interim : "")) || "Your words will appear here. Tap \u201cStart microphone\u201d and speak in English.";
+  }
+  const wc = document.getElementById("wordCount");
+  if(wc) wc.textContent = "Words spoken: " + srWords;
+}
+function micToggle(){
+  if(micOn){ stopMic(); return; }
+  if(!srSupported()){
+    alert("Speech recognition is not available in this browser. Please open the page in Chrome and allow the microphone.");
+    return;
+  }
+  try{
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    rec = new SR();
+    rec.lang = "en-GB";
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.onresult = function(ev){
+      let interim = "";
+      for(let i = ev.resultIndex; i < ev.results.length; i++){
+        const r = ev.results[i];
+        if(r.isFinal){ srFinal += (srFinal ? " " : "") + r[0].transcript.trim(); }
+        else { interim += r[0].transcript; }
+      }
+      srWords = countWords(srFinal);
+      updateTranscript(interim);
+    };
+    rec.onerror = function(){ stopMic(); };
+    rec.onend = function(){ if(micOn){ try{ rec.start(); }catch(e){} } };
+    rec.start();
+    micOn = true;
+    const b = document.getElementById("micBtn");
+    if(b) b.textContent = "Stop microphone";
+  }catch(e){
+    alert("Could not start the microphone. Please allow microphone access and try again.");
+  }
+}
+function stopMic(){
+  micOn = false;
+  if(rec){ try{ rec.stop(); }catch(e){} rec = null; }
+  const b = document.getElementById("micBtn");
+  if(b) b.textContent = "Start microphone";
+}
+
+/* ---------- FINISH & REPORT CARD (in-memory only) ---------- */
+function finishPractice(auto){
+  if(curSet < 0) return;
+  stopDisc(); stopMic();
+  completed[curSet] = {words: srWords};
+  const n = document.getElementById("doneNote");
+  if(n) n.textContent = (auto ? "Time\u2019s up! " : "") + "Done! This set is ticked on your Report Card. Words spoken: " + srWords + ".";
+  const st = document.getElementById("discStatus");
+  if(st && auto) st.textContent = "Time\u2019s up! (2:00) \u2014 saved to Report Card.";
+}
+function renderReport(){
+  let rows = "";
+  SETS.forEach(function(u, i){
+    const c = completed[i];
+    rows += "<div class='rep'><div><div class='rt'>" + esc(u.title) + "</div>" +
+      "<div class='rd'>" + (c ? "Practised \u2014 " + (c.words || 0) + " words spoken" : "Not practised yet") + "</div></div>" +
+      "<div class='" + (c ? "tick" : "cross") + "'>" + (c ? "\u2713" : "\u25cb") + "</div></div>";
+  });
+  const html =
+    "<button class='btn ghost small' onclick='" + (curSet >= 0 ? "openSet(" + curSet + ")" : "goHome()") + "'>&larr; Back</button>" +
+    "<h1>Report Card</h1>" +
+    "<p class='sub'>Speaking Test Practice \u2014 Grade 11 Part 1 &bull; Pair discussion</p>" +
+    "<div class='big'>" + doneCount() + " / 5 sets practised</div>" +
+    "<p style='text-align:center'>Total words spoken: <b>" + totalWords() + "</b></p>" +
+    rows +
+    "<p class='sub'>Tip: practise all 5 sets. Speak for the full 2 minutes and try to use the Useful Language from each set.</p>" +
+    "<div class='navrow'><button class='btn ghost' onclick='" + (curSet >= 0 ? "openSet(" + curSet + ")" : "goHome()") + "'>&larr; Back</button>" +
+    "<button class='btn' onclick='goHome()'>Home</button></div>";
+  showScreen(html);
+}
+
+/* ---------- init ---------- */
+renderHome();
+</script>
+</body>
+</html>
